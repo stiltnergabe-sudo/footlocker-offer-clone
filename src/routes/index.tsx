@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronDown, ExternalLink, LoaderCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ExternalLink, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import logo from "@/assets/fomo-logo.png.asset.json";
@@ -69,12 +69,8 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-page px-4 py-6 sm:py-10">
-      <main className="claim-panel mx-auto w-full max-w-[460px] rounded-2xl bg-card px-5 py-6 shadow-card sm:px-8 sm:py-8">
-        <header className="mb-7 flex items-center gap-3 border-b border-border pb-5">
-          <img src={logo.url} width={48} height={48} alt="FOMO logo" className="h-12 w-12 rounded-lg" />
-          <span className="text-2xl font-bold">FOMO</span>
-          <ShieldCheck className="ml-auto size-5 text-muted-foreground" aria-hidden="true" />
-        </header>
+      <main className="claim-panel relative mx-auto mt-14 w-full max-w-[460px] rounded-3xl bg-card px-5 pb-6 pt-16 shadow-card sm:mt-16 sm:px-8 sm:pb-8 sm:pt-[72px]">
+        <img src={logo.url} width={96} height={96} alt="FOMO logo" className="panel-logo" />
         {demo && <p role="status" className="mb-5 border border-success bg-success-muted p-3 text-sm font-semibold text-success">DEMO MODE — simulated results only. No survey completion or funds sent.</p>}
         <div className="mb-5 flex items-center justify-between gap-2">
           <h1 className="text-2xl font-bold">Steps to claim</h1>
@@ -83,7 +79,7 @@ function Index() {
         <ol className="space-y-4">
           <li className={`claim-step ${age === "over" ? "is-complete" : ""}`}>
             <div className="flex items-center gap-3">
-              <span className="step-number">{age === "over" ? <Check className="size-4" /> : "1"}</span>
+              <span className="step-number">{age === "over" ? <Check className="step-check size-4" /> : "1"}</span>
               <h2 className="text-base font-semibold">Confirm age</h2>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
@@ -92,7 +88,7 @@ function Index() {
             </div>
           </li>
           <li className={`claim-step ${country ? "is-complete" : ""}`}>
-            <div className="flex items-center gap-3"><span className="step-number">{country ? <Check className="size-4" /> : "2"}</span><h2 className="text-base font-semibold">Which country are you in?</h2></div>
+            <div className="flex items-center gap-3"><span className="step-number">{country ? <Check className="step-check size-4" /> : "2"}</span><h2 className="text-base font-semibold">Which country are you in?</h2></div>
             <div className="relative mt-4">
               <select aria-label="Country" value={country} onChange={(event) => { setCountry(event.target.value); setError(""); }} className={`country-select ${country ? "confirmed-control" : ""}`}>
                 <option value="" disabled>Select country</option>

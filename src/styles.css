@@ -158,11 +158,21 @@
   }
 }
 
+/* Shared easing: fast start, long soft settle (no hard stop at the end). */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 .claim-step {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 18px;
   padding: 18px;
-  transition: background-color 250ms ease, border-color 250ms ease;
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    background-color 500ms var(--ease-out-soft),
+    border-color 500ms var(--ease-out-soft),
+    box-shadow 600ms var(--ease-out-soft);
 }
 .step-number {
   display: grid;
@@ -170,19 +180,66 @@
   width: 28px;
   height: 28px;
   flex-shrink: 0;
-  border-radius: 5px;
+  border-radius: 9px;
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: 12px;
   font-weight: 700;
+  transition: background-color 450ms var(--ease-out-soft);
 }
-.is-complete { background: var(--success-muted); border-color: var(--success); }
+.step-check { animation: check-in 450ms var(--ease-spring) both; }
+.is-complete {
+  background: var(--success-muted);
+  border-color: var(--success);
+  box-shadow: 0 6px 20px -10px color-mix(in oklch, var(--success) 55%, transparent);
+  animation: step-complete 550ms var(--ease-out-soft);
+}
 .is-complete .step-number { background: var(--success); }
-.confirmed-control { background: var(--success); color: var(--primary-foreground); border-color: var(--success); }
+
+/* Rounder controls inside the panel */
+.claim-panel button,
+.claim-panel input { border-radius: 12px; }
+
+.confirmed-control {
+  background: var(--success);
+  color: var(--primary-foreground);
+  border-color: var(--success);
+  transition:
+    background-color 450ms var(--ease-out-soft),
+    border-color 450ms var(--ease-out-soft),
+    color 450ms var(--ease-out-soft);
+  animation: control-pop 420ms var(--ease-spring);
+}
 .confirmed-control:hover { background: var(--success); }
-.is-error { border-color: var(--destructive); background: color-mix(in oklch, var(--destructive) 5%, var(--card)); animation: claim-nudge 250ms ease; }
-.country-select { width: 100%; height: 44px; appearance: none; border: 1px solid var(--input); border-radius: 6px; padding: 0 36px 0 12px; font-size: 14px; background-color: var(--card); color: var(--foreground); }
+.is-error { border-color: var(--destructive); background: color-mix(in oklch, var(--destructive) 5%, var(--card)); animation: claim-nudge 300ms var(--ease-out-soft); }
+.country-select {
+  width: 100%; height: 44px; appearance: none; border: 1px solid var(--input); border-radius: 12px;
+  padding: 0 36px 0 12px; font-size: 14px; background-color: var(--card); color: var(--foreground);
+  transition: background-color 450ms var(--ease-out-soft), border-color 450ms var(--ease-out-soft), color 450ms var(--ease-out-soft);
+}
 .country-select.confirmed-control { background: var(--success); color: var(--primary-foreground); border-color: var(--success); }
 .country-select:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Logo badge sitting half on / half off the top edge of the panel */
+.panel-logo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  border: 5px solid var(--card);
+  background: var(--card);
+  box-shadow: 0 14px 30px -12px oklch(0.2 0.02 20 / 0.35);
+  object-fit: cover;
+}
+
 @keyframes claim-nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
-@media (prefers-reduced-motion: reduce) { .claim-step { transition: none; animation: none; } }
+@keyframes step-complete { 0% { transform: scale(1); } 40% { transform: scale(1.015); } 100% { transform: scale(1); } }
+@keyframes control-pop { 0% { transform: scale(0.97); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+@keyframes check-in { from { opacity: 0; transform: scale(0.4) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .claim-step, .step-number, .confirmed-control, .country-select { transition: none; }
+  .is-complete, .is-error, .confirmed-control, .step-check { animation: none; }
+}
