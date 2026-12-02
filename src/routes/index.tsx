@@ -8,15 +8,60 @@ import { claimAmount, canClaim, canActivateDemo, DEMO_DELAY_MS, COUNTRIES, isSol
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "FOMO | Steps to claim" },
-    { name: "description", content: "Confirm your eligibility and visit the survey and deals offer with FOMO." },
-    { property: "og:title", content: "FOMO | Steps to claim" },
+    { title: "FOMO | Claim up to $750 today" },
+    { name: "description", content: "Claim up to $750 on FOMO today. Confirm your eligibility and visit the survey and deals offer." },
+    { property: "og:title", content: "Claim up to $750 on FOMO today!" },
     { property: "og:description", content: "Your FOMO claim checklist: age, country, survey and deals." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Index,
 });
+
+const ACTIVITY = [
+  { initials: "RG", name: "Ryan G.", location: "Boston, MA", amount: "$500", time: "just now" },
+  { initials: "SM", name: "Sophia M.", location: "Austin, TX", amount: "$250", time: "1 min ago" },
+  { initials: "JT", name: "James T.", location: "Manchester, UK", amount: "$750", time: "2 min ago" },
+] as const;
+
+function ActivityNotification() {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let revealTimer: ReturnType<typeof setTimeout> | undefined;
+    const interval = setInterval(() => {
+      setVisible(false);
+      revealTimer = setTimeout(() => {
+        setIndex((current) => (current + 1) % ACTIVITY.length);
+        setVisible(true);
+      }, 300);
+    }, 6000);
+    return () => {
+      clearInterval(interval);
+      if (revealTimer !== undefined) clearTimeout(revealTimer);
+    };
+  }, []);
+
+  const activity = ACTIVITY[index] ?? ACTIVITY[0];
+  return (
+    <aside
+      aria-label="Illustrative FOMO activity"
+      aria-live="polite"
+      className={`activity-notification pointer-events-none fixed bottom-4 left-1/2 z-50 flex w-[min(390px,calc(100%-2rem))] -translate-x-1/2 items-center gap-3 p-4 sm:bottom-6 sm:left-6 sm:translate-x-0 ${visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+    >
+      <span className="activity-avatar" aria-hidden="true">{activity.initials}</span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="truncate text-sm font-bold">{activity.name} · {activity.location}</p>
+          <span className="shrink-0 text-xs text-muted-foreground">{activity.time}</span>
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">Just claimed a <strong className="font-semibold text-foreground">{activity.amount} FOMO reward!</strong></p>
+      </div>
+    </aside>
+  );
+}
 
 function AnimatedAmount({ amount }: { amount: number }) {
   const [display, setDisplay] = useState(0);
@@ -64,11 +109,21 @@ function Index() {
       demoTimer.current = setTimeout(() => setDemoClaim("sent"), DEMO_DELAY_MS);
       return;
     }
-    window.location.assign(SURVEY_URL);
+    window.open(SURVEY_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
     <div className="min-h-screen bg-page px-4 py-6 sm:py-10">
+      <ActivityNotification />
+      <div className="mx-auto w-full max-w-[460px]">
+        <div className="mb-4 text-center">
+          <div className="online-pill" role="status">
+            <span className="online-dot animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+            <span>2,081 online now</span>
+          </div>
+        </div>
+        <h1 className="mb-6 text-balance text-center text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Claim up to <span className="text-brand">$750</span> on FOMO today!</h1>
+      </div>
       <main className="claim-panel mx-auto w-full max-w-[460px] rounded-2xl bg-card px-5 py-6 shadow-card sm:px-8 sm:py-8">
         <header className="mb-7 flex items-center gap-3 border-b border-border pb-5">
           <img src={logo.url} width={48} height={48} alt="FOMO logo" className="h-12 w-12 rounded-lg" />
@@ -77,7 +132,7 @@ function Index() {
         </header>
         {demo && <p role="status" className="mb-5 border border-success bg-success-muted p-3 text-sm font-semibold text-success">DEMO MODE — simulated results only. No survey completion or funds sent.</p>}
         <div className="mb-5 flex items-center justify-between gap-2">
-          <h1 className="text-2xl font-bold">Steps to claim</h1>
+          <h2 className="text-2xl font-bold">Steps to claim</h2>
           <span className="text-xs text-muted-foreground">{completed} / 3</span>
         </div>
         <ol className="space-y-4">
@@ -125,7 +180,7 @@ function Index() {
           <p role="status" className={`mt-2 text-[10px] font-semibold ${addressState === "valid" ? "text-success" : "text-destructive"}`}>{addressState === "valid" ? "adress confirmed" : addressState === "invalid" ? "Enter a valid SOL address. MUST BE FOMO DEPOSIT ADRESS" : "MUST BE FOMO DEPOSIT ADRESS"}</p>
           {addressState === "valid" && <p className="mt-1 text-[10px] text-muted-foreground">Format checked only. FOMO ownership is not verified.</p>}
         </form>
-        <p className="mt-5 text-center text-[10px] leading-relaxed text-muted-foreground">Displayed amounts are conditional offer amounts, not a wallet balance.<br />Survey and deal requirements apply. No payout is processed here.</p>
+        <p className="mt-5 text-center text-[10px] leading-relaxed text-muted-foreground">Displayed amounts are conditional offer amounts, not a wallet balance.<br />Survey and deal requirements apply. No payout is processed here.<br />Activity notifications and online counts are illustrative.</p>
       </main>
     </div>
   );

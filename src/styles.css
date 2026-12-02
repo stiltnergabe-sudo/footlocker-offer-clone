@@ -186,3 +186,48 @@
 .country-select:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 @keyframes claim-nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .claim-step { transition: none; animation: none; } }
+
+.online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 10px 20px;
+  box-shadow: var(--shadow-step);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.online-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--success) 16%, transparent);
+}
+.activity-notification {
+  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  border-left: 3px solid var(--brand);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow-elevated);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+.activity-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--primary-foreground);
+  font-size: 14px;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-notification { transition: none; }
+}
