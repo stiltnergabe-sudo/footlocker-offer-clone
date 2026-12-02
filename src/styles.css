@@ -222,12 +222,19 @@
   width: 46px;
   height: 46px;
   flex-shrink: 0;
+  overflow: hidden;
   border-radius: 999px;
-  background: var(--brand);
-  color: var(--primary-foreground);
-  font-size: 14px;
-  font-weight: 800;
+  background: var(--chart-1);
 }
+.activity-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+.activity-avatar-sky { background: var(--chart-2); }
+.activity-avatar-gold { background: var(--chart-5); }
 @media (prefers-reduced-motion: reduce) {
   .activity-notification { transition: none; }
 }

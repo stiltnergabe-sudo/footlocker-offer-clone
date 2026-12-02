@@ -19,9 +19,9 @@ export const Route = createFileRoute("/")({
 });
 
 const ACTIVITY = [
-  { initials: "RG", name: "Ryan G.", location: "Boston, MA", amount: "$500", time: "just now" },
-  { initials: "SM", name: "Sophia M.", location: "Austin, TX", amount: "$250", time: "1 min ago" },
-  { initials: "JT", name: "James T.", location: "Manchester, UK", amount: "$750", time: "2 min ago" },
+  { name: "QuietBraveOtter", amount: "$500", time: "just now", tone: "coral" },
+  { name: "SwiftLuckyFalcon", amount: "$150", time: "1 min ago", tone: "sky" },
+  { name: "BoldHappyPanda", amount: "$750", time: "2 min ago", tone: "gold" },
 ] as const;
 
 function ActivityNotification() {
@@ -51,10 +51,12 @@ function ActivityNotification() {
       aria-live="polite"
       className={`activity-notification pointer-events-none fixed bottom-4 left-1/2 z-50 flex w-[min(390px,calc(100%-2rem))] -translate-x-1/2 items-center gap-3 p-4 sm:bottom-6 sm:left-6 sm:translate-x-0 ${visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
     >
-      <span className="activity-avatar" aria-hidden="true">{activity.initials}</span>
+      <span className={`activity-avatar activity-avatar-${activity.tone}`} aria-hidden="true">
+        <img src={logo.url} width={46} height={46} alt="" />
+      </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="truncate text-sm font-bold">{activity.name} · {activity.location}</p>
+          <p className="truncate text-sm font-bold">{activity.name}</p>
           <span className="shrink-0 text-xs text-muted-foreground">{activity.time}</span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">Just claimed a <strong className="font-semibold text-foreground">{activity.amount} FOMO reward!</strong></p>
@@ -122,14 +124,14 @@ function Index() {
             <span>2,081 online now</span>
           </div>
         </div>
-        <h1 className="mb-6 text-balance text-center text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Claim up to <span className="text-brand">$750</span> on FOMO today!</h1>
       </div>
       <main className="claim-panel mx-auto w-full max-w-[460px] rounded-2xl bg-card px-5 py-6 shadow-card sm:px-8 sm:py-8">
-        <header className="mb-7 flex items-center gap-3 border-b border-border pb-5">
+        <header className="mb-6 flex items-center gap-3 border-b border-border pb-5">
           <img src={logo.url} width={48} height={48} alt="FOMO logo" className="h-12 w-12 rounded-lg" />
           <span className="text-2xl font-bold">FOMO</span>
           <ShieldCheck className="ml-auto size-5 text-muted-foreground" aria-hidden="true" />
         </header>
+        <h1 className="mb-6 text-balance text-center text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Claim up to <span className="text-brand">$750</span> on FOMO today!</h1>
         {demo && <p role="status" className="mb-5 border border-success bg-success-muted p-3 text-sm font-semibold text-success">DEMO MODE — simulated results only. No survey completion or funds sent.</p>}
         <div className="mb-5 flex items-center justify-between gap-2">
           <h2 className="text-2xl font-bold">Steps to claim</h2>
