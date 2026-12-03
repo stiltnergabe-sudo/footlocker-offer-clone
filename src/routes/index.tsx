@@ -105,9 +105,9 @@ function Index() {
   const openSurvey = () => { setSurveyOpened(true); setSurveyError(false); setError(""); };
   const claim = () => {
     if (demoClaim !== "idle") return;
-    if (!surveyOpened) { setError("complete survey and deals to claim"); setSurveyError(true); return; }
-    if (!canClaim(age, country, surveyOpened)) { setError(age !== "over" ? "Confirm you are over 18 to continue." : "Select your country to continue."); return; }
     if (demo) {
+      if (!surveyOpened) { setError("complete survey and deals to claim"); setSurveyError(true); return; }
+      if (!canClaim(age, country, surveyOpened)) { setError(age !== "over" ? "Confirm you are over 18 to continue." : "Select your country to continue."); return; }
       setError("");
       setDemoClaim("loading");
       demoTimer.current = setTimeout(() => setDemoClaim("sent"), DEMO_DELAY_MS);
