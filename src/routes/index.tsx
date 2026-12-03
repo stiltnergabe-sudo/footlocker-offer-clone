@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, ExternalLink, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import logo from "@/assets/fomo-logo.png.asset.json";
+import logoUrl from "@/assets/fomo-logo.png";
 import { claimAmount, canClaim, canActivateDemo, DEMO_DELAY_MS, COUNTRIES, isSolAddress, SURVEY_URL, type Age } from "@/lib/claim";
 
 export const Route = createFileRoute("/")({
@@ -70,10 +70,11 @@ function Index() {
   return (
     <div className="min-h-screen bg-page px-4 py-6 sm:py-10">
       <main className="claim-panel relative mx-auto mt-14 w-full max-w-[460px] rounded-3xl bg-card px-5 pb-6 pt-16 shadow-card sm:mt-16 sm:px-8 sm:pb-8 sm:pt-[72px]">
-        <img src={logo.url} width={96} height={96} alt="FOMO logo" className="panel-logo" />
+        <img src={logoUrl} width={96} height={96} alt="FOMO logo" className="panel-logo" />
         {demo && <p role="status" className="mb-5 border border-success bg-success-muted p-3 text-sm font-semibold text-success">DEMO MODE — simulated results only. No survey completion or funds sent.</p>}
+        <h1 className="mb-6 text-balance text-center text-2xl font-extrabold leading-tight sm:text-[28px]">Share your opinion for up to $750 on Fomo</h1>
         <div className="mb-5 flex items-center justify-between gap-2">
-          <h1 className="text-2xl font-bold">Steps to claim</h1>
+          <h2 className="text-xl font-bold">Steps to claim</h2>
           <span className="text-xs text-muted-foreground">{completed} / 3</span>
         </div>
         <ol className="space-y-4">
