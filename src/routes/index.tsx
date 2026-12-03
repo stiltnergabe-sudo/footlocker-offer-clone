@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, ExternalLink, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import logo from "@/assets/fomo-logo.png.asset.json";
 import { claimAmount, canClaim, canActivateDemo, DEMO_DELAY_MS, COUNTRIES, isSolAddress, SURVEY_URL, type Age } from "@/lib/claim";
 
 export const Route = createFileRoute("/")({
@@ -55,7 +54,7 @@ function ActivityNotification() {
       className={`activity-notification pointer-events-none fixed bottom-4 left-1/2 z-50 flex w-[min(360px,calc(100%-2rem))] -translate-x-1/2 items-center gap-2.5 p-3 sm:bottom-6 sm:left-6 sm:translate-x-0 ${visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
     >
       <span className={`activity-avatar activity-avatar-${activity.tone}`} aria-hidden="true">
-        <img src={logo.url} width={40} height={40} alt="" />
+        <img src="/fomo-logo.png" width={40} height={40} alt="" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
@@ -130,7 +129,7 @@ function Index() {
       </div>
       <main className="claim-panel mx-auto w-full max-w-[460px] rounded-2xl bg-card px-5 py-6 shadow-card sm:px-8 sm:py-8">
         <header className="mb-6 flex items-center gap-3 border-b border-border pb-5">
-          <img src={logo.url} width={48} height={48} alt="FOMO logo" className="h-12 w-12 shrink-0 rounded-lg" />
+          <img src="/fomo-logo.png" width={48} height={48} alt="FOMO logo" className="h-12 w-12 shrink-0 rounded-lg" />
           <h1 className="min-w-0 text-balance text-xl font-extrabold leading-snug sm:text-2xl">Claim up to <span className="text-brand">$750</span> on FOMO today!</h1>
         </header>
         {demo && <p role="status" className="mb-5 border border-success bg-success-muted p-3 text-sm font-semibold text-success">DEMO MODE — simulated results only. No survey completion or funds sent.</p>}
