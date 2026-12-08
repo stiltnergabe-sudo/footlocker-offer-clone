@@ -1,0 +1,4 @@
+- [x] Move the title beside the FOMO logo, replacing the separate wordmark.
+- [x] Refine notification size, black accent and avatar eyes, and varied usernames.
+- [x] Add notification-free pauses between appearances.
+- [x] Verify mobile and desktop appearance and notification pauses.

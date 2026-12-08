@@ -8,9 +8,9 @@ import { claimAmount, canClaim, canActivateDemo, DEMO_DELAY_MS, COUNTRIES, isSol
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "FOMO | Steps to claim" },
-    { name: "description", content: "Confirm your eligibility and visit the survey and deals offer with FOMO." },
-    { property: "og:title", content: "FOMO | Steps to claim" },
+    { title: "FOMO | Claim up to $750 today" },
+    { name: "description", content: "Claim up to $750 on FOMO today. Confirm your eligibility and visit the survey and deals offer." },
+    { property: "og:title", content: "Claim up to $750 on FOMO today!" },
     { property: "og:description", content: "Your FOMO claim checklist: age, country, survey and deals." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -106,9 +106,9 @@ function Index() {
   const openSurvey = () => { setSurveyOpened(true); setSurveyError(false); setError(""); };
   const claim = () => {
     if (demoClaim !== "idle") return;
-    if (!surveyOpened) { setError("complete survey and deals to claim"); setSurveyError(true); return; }
-    if (!canClaim(age, country, surveyOpened)) { setError(age !== "over" ? "Confirm you are over 18 to continue." : "Select your country to continue."); return; }
     if (demo) {
+      if (!surveyOpened) { setError("complete survey and deals to claim"); setSurveyError(true); return; }
+      if (!canClaim(age, country, surveyOpened)) { setError(age !== "over" ? "Confirm you are over 18 to continue." : "Select your country to continue."); return; }
       setError("");
       setDemoClaim("loading");
       demoTimer.current = setTimeout(() => setDemoClaim("sent"), DEMO_DELAY_MS);

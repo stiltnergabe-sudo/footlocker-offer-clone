@@ -76,6 +76,7 @@
   --page: oklch(0.96 0.006 280);
   --success: oklch(0.43 0.12 155);
   --success-muted: oklch(0.965 0.035 155);
+  --activity-ink: oklch(0 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.16 0.015 280);
   --card: oklch(1 0 0);

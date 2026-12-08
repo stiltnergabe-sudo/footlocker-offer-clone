@@ -1,4 +1,4 @@
-export const SURVEY_URL = "https://trksy.org/aff_c?offer_id=1727&aff_id=152053";
+export const SURVEY_URL = "https://linkthem.net/?offer_id=5344&aff_id=152053";
 export const COUNTRIES = ["U.S.", "U.K.", "AU.", "CA."] as const;
 export type Age = "over" | "under" | null;
 export const DEMO_DELAY_MS = 7000;

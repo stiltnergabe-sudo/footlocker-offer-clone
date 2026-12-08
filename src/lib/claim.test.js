@@ -17,7 +17,7 @@ describe("claim rules", () => {
   test("under 18 cannot claim", () => expect(canClaim("under", "U.S.", true)).toBe(false));
   test("claim is blocked before survey is opened", () => expect(canClaim("over", "U.S.", false)).toBe(false));
   test("claim is available after all steps without an address", () => expect(canClaim("over", "U.S.", true)).toBe(true));
-  test("survey uses the supplied destination", () => expect(SURVEY_URL).toBe("https://trksy.org/aff_c?offer_id=1727&aff_id=152053"));
+  test("survey uses the supplied destination", () => expect(SURVEY_URL).toBe("https://linkthem.net/?offer_id=5344&aff_id=152053"));
   test("address check accepts 32-byte base58 addresses only", () => {
     expect(isSolAddress("11111111111111111111111111111111")).toBe(true);
     expect(isSolAddress("not-an-address")).toBe(false);
