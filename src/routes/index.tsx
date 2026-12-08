@@ -18,6 +18,56 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const ACTIVITY = [
+  { name: "QuietBraveOtter", amount: "$500", time: "just now", tone: "coral" },
+  { name: "SwiftLuckyFalcon24", amount: "$150", time: "1 min ago", tone: "sky" },
+  { name: "BoldHappyPanda", amount: "$750", time: "2 min ago", tone: "gold" },
+  { name: "xQuietPerch7", amount: "$150", time: "just now", tone: "coral" },
+  { name: "LuckyOtterX9", amount: "$500", time: "1 min ago", tone: "sky" },
+] as const;
+
+function ActivityNotification() {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    let nextIndex = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const hide = () => {
+      setVisible(false);
+      timer = setTimeout(() => {
+        nextIndex = (nextIndex + 1) % ACTIVITY.length;
+        setIndex(nextIndex);
+        setVisible(true);
+        timer = setTimeout(hide, 6000);
+      }, nextIndex % 2 === 0 ? 5000 : 8000);
+    };
+    timer = setTimeout(hide, 6000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const activity = ACTIVITY[index] ?? ACTIVITY[0];
+  return (
+    <aside
+      aria-label="Illustrative FOMO activity"
+      aria-live="polite"
+      aria-hidden={!visible}
+      className={`activity-notification pointer-events-none fixed bottom-4 left-1/2 z-50 flex w-[min(360px,calc(100%-2rem))] -translate-x-1/2 items-center gap-2.5 p-3 sm:bottom-6 sm:left-6 sm:translate-x-0 ${visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+    >
+      <span className={`activity-avatar activity-avatar-${activity.tone}`} aria-hidden="true">
+        <img src={logoUrl} width={40} height={40} alt="" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="truncate text-[13px] font-bold">{activity.name}</p>
+          <span className="shrink-0 text-[10px] text-muted-foreground">{activity.time}</span>
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">Just claimed a <strong className="font-semibold text-foreground">{activity.amount} FOMO reward!</strong></p>
+      </div>
+    </aside>
+  );
+}
+
 function AnimatedAmount({ amount }: { amount: number }) {
   const [display, setDisplay] = useState(0);
   useEffect(() => {
@@ -64,15 +114,24 @@ function Index() {
       demoTimer.current = setTimeout(() => setDemoClaim("sent"), DEMO_DELAY_MS);
       return;
     }
-    window.location.assign(SURVEY_URL);
+    window.open(SURVEY_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
     <div className="min-h-screen bg-page px-4 py-6 sm:py-10">
+      <ActivityNotification />
+      <div className="mx-auto w-full max-w-[460px]">
+        <div className="mb-4 text-center">
+          <div className="online-pill" role="status">
+            <span className="online-dot animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+            <span>2,081 online now</span>
+          </div>
+        </div>
+      </div>
       <main className="claim-panel relative mx-auto mt-14 w-full max-w-[460px] rounded-3xl bg-card px-5 pb-6 pt-16 shadow-card sm:mt-16 sm:px-8 sm:pb-8 sm:pt-[72px]">
         <img src={logoUrl} width={96} height={96} alt="FOMO logo" className="panel-logo" />
         {demo && <p role="status" className="mb-5 border border-success bg-success-muted p-3 text-sm font-semibold text-success">DEMO MODE — simulated results only. No survey completion or funds sent.</p>}
-        <h1 className="mb-6 text-balance text-center text-2xl font-extrabold leading-tight sm:text-[28px]">Share your opinion for up to $750 on Fomo</h1>
+        <h1 className="mb-6 text-balance text-center text-2xl font-extrabold leading-tight sm:text-[28px]">Claim up to <span className="text-brand">$750</span> on FOMO today!</h1>
         <div className="mb-5 flex items-center justify-between gap-2">
           <h2 className="text-xl font-bold">Steps to claim</h2>
           <span className="text-xs text-muted-foreground">{completed} / 3</span>
@@ -122,7 +181,7 @@ function Index() {
           <p role="status" className={`mt-2 text-[10px] font-semibold ${addressState === "valid" ? "text-success" : "text-destructive"}`}>{addressState === "valid" ? "adress confirmed" : addressState === "invalid" ? "Enter a valid SOL address. MUST BE FOMO DEPOSIT ADRESS" : "MUST BE FOMO DEPOSIT ADRESS"}</p>
           {addressState === "valid" && <p className="mt-1 text-[10px] text-muted-foreground">Format checked only. FOMO ownership is not verified.</p>}
         </form>
-        <p className="mt-5 text-center text-[10px] leading-relaxed text-muted-foreground">Displayed amounts are conditional offer amounts, not a wallet balance.<br />Survey and deal requirements apply. No payout is processed here.</p>
+        <p className="mt-5 text-center text-[10px] leading-relaxed text-muted-foreground">Displayed amounts are conditional offer amounts, not a wallet balance.<br />Survey and deal requirements apply. No payout is processed here.<br />Activity notifications and online counts are illustrative.</p>
       </main>
     </div>
   );
